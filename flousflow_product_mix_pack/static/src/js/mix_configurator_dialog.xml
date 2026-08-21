@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="flousflow_product_mix_pack.MixConfiguratorDialog">
+        <Dialog size="'lg'" title="'Variant Mix'">
+            <div class="o_mix_configurator p-3">
+                <h5 t-esc="props.productName"/>
+
+                <div class="o_mix_picker border rounded p-3 mb-3">
+                    <div class="row g-3">
+                        <t t-foreach="props.attributes" t-as="attr" t-key="attr.id">
+                            <div class="col-12 col-md-6">
+                                <label class="form-label fw-bold"><t t-esc="attr.name"/></label>
+                                <select class="form-select"
+                                        t-on-change="(ev) => this.onAttributeChange(attr.id, ev)">
+                                    <option value="0">Select...</option>
+                                    <t t-foreach="attr.values" t-as="val" t-key="val.id">
+                                        <option t-att-value="val.id"
+                                                t-att-selected="state.selectedValues[attr.id] === val.id">
+                                            <t t-esc="val.name"/>
+                                        </option>
+                                    </t>
+                                </select>
+                            </div>
+                        </t>
+                    </div>
+
+                    <div class="mt-3" t-if="this.isComplete">
+                        <t t-if="state.resolvedVariant">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <div class="fw-bold" t-esc="state.resolvedVariant.display_name"/>
+                                    <div class="text-muted small">Available: <t t-esc="state.resolvedVariant.free_qty"/></div>
+                                </div>
+                                <div class="d-flex align-items-center gap-2">
+                                    <label class="text-muted small mb-0">Qty</label>
+                                    <input type="number"
+                                           min="0"
+                                           step="1"
+                                           class="form-control form-control-sm text-end"
+                                           style="width: 6rem;"
+                                           t-att-value="state.quantity"
+                                           t-on-input="onQuantityInput"/>
+                                    <button type="button"
+                                            class="btn btn-sm btn-primary"
+                                            t-on-click="onAddToMix"
+                                            t-att-disabled="state.quantity &lt;= 0">Add to Mix</button>
+                                </div>
+                            </div>
+                        </t>
+                        <t t-else="">
+                            <div class="text-muted">No variant matches this combination.</div>
+                        </t>
+                    </div>
+                </div>
+
+                <table class="table table-sm o_mix_selected_table mb-0">
+                    <thead>
+                        <tr>
+                            <th>Variant</th>
+                            <th class="text-end">Available</th>
+                            <th class="text-end" style="width: 8rem;">Quantity</th>
+                            <th style="width: 2rem;"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="state.selected" t-as="item" t-key="item.product_id">
+                            <td><span t-esc="item.display_name"/></td>
+                            <td class="text-end"><span t-esc="item.free_qty"/></td>
+                            <td class="text-end">
+                                <input type="number"
+                                       min="0"
+                                       step="1"
+                                       class="form-control form-control-sm o_input text-end"
+                                       t-att-value="item.quantity"
+                                       t-on-input="(ev) => this.onSelectedQuantity(item.product_id, ev)"/>
+                            </td>
+                            <td class="text-end">
+                                <button type="button"
+                                        class="btn btn-sm btn-link text-danger"
+                                        t-on-click="() => this.onRemove(item.product_id)">✕</button>
+                            </td>
+                        </tr>
+                        <tr t-if="!state.selected.length">
+                            <td colspan="4" class="text-muted text-center py-3">
+                                Select attributes above, then press "Add to Mix".
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <t t-set-slot="footer">
+                <div class="o_mix_footer d-flex align-items-center gap-3 w-100">
+                    <div class="me-auto">
+                        <div class="fw-bold">Total Selected: <span t-esc="this.total"/> PCS</div>
+                        <div class="small text-muted">
+                            <span t-esc="this.ruleText"/>
+                            <span t-if="this.hasRule"
+                                  t-att-class="this.ruleMatched ? 'badge ms-2 text-bg-success' : 'badge ms-2 text-bg-warning'">
+                                <t t-if="this.ruleMatched">Matched</t>
+                                <t t-else="">Not matched</t>
+                            </span>
+                        </div>
+                        <t t-if="this.warnings.length">
+                            <div class="small text-warning mt-1">
+                                <div t-foreach="this.warnings" t-as="warning" t-key="warning"><t t-esc="warning"/></div>
+                            </div>
+                        </t>
+                    </div>
+                    <button type="button" class="btn btn-secondary" t-on-click="onDiscard">Cancel</button>
+                    <button type="button" class="btn btn-primary" t-on-click="onConfirm">Apply Mix</button>
+                </div>
+            </t>
+        </Dialog>
+    </t>
+</templates>

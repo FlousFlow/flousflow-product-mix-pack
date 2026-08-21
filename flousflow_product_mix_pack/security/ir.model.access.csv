@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_product_mix_batch_user,product.mix.batch.user,model_product_mix_batch,base.group_user,1,1,1,1
+access_product_mix_batch_line_user,product.mix.batch.line.user,model_product_mix_batch_line,base.group_user,1,1,1,1

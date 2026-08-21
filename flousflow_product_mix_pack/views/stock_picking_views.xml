@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Add Mix / Edit Mix buttons on the transfer form -->
+    <record id="view_picking_form_mix" model="ir.ui.view">
+        <field name="name">stock.picking.form.mix</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_open_mix_configurator" type="object"
+                        string="Add Mix" class="btn-secondary"
+                        invisible="state in ('done', 'cancel')"/>
+                <button name="action_open_mix_configurator" type="object"
+                        string="Edit Mix" class="btn-secondary"
+                        context="{'mix_edit': True}"
+                        invisible="state in ('done', 'cancel')"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Transfers smart button on the mix batch form -->
+    <record id="product_mix_batch_form_stock" model="ir.ui.view">
+        <field name="name">product.mix.batch.form.stock</field>
+        <field name="model">product.mix.batch</field>
+        <field name="inherit_id" ref="flousflow_product_mix_pack.product_mix_batch_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('oe_button_box')]" position="inside">
+                <button name="action_view_pickings" type="object"
+                        class="oe_stat_button" icon="fa-truck">
+                    <field name="picking_count" widget="statinfo" string="Transfers"/>
+                </button>
+                <button name="action_view_returns" type="object"
+                        class="oe_stat_button" icon="fa-undo">
+                    <field name="return_picking_count" widget="statinfo" string="Returns"/>
+                </button>
+            </xpath>
+            <xpath expr="//group[field[@name='note']]" position="after">
+                <group string="Returns Summary" invisible="not return_summary_text">
+                    <field name="return_summary_text" nolabel="1"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

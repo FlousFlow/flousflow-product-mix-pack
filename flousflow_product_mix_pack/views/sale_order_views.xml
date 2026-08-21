@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Sales smart button on the mix batch form -->
+    <record id="product_mix_batch_form_sale" model="ir.ui.view">
+        <field name="name">product.mix.batch.form.sale</field>
+        <field name="model">product.mix.batch</field>
+        <field name="inherit_id" ref="flousflow_product_mix_pack.product_mix_batch_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('oe_title')]" position="before">
+                <div class="oe_button_box" name="button_box">
+                    <button name="action_view_sale_orders" type="object"
+                            class="oe_stat_button" icon="fa-shopping-cart">
+                        <field name="sale_order_count" widget="statinfo" string="Sales"/>
+                    </button>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_invoice_document_mix" inherit_id="account.report_invoice_document">
+        <!--
+            Method 1 (PDF aggregation): keep the per-variant lines in the
+            database for correct accounting / stock / COGS, but show a single
+            aggregated line per mix on the invoice report.
+
+            - The mix section line keeps rendering (it already shows the
+              section subtotal = sum of its variant lines).
+            - The mix variant lines are skipped.
+            - The section name is enriched with the variant summary.
+        -->
+        <xpath expr="//tr[contains(@t-att-class, 'is_section')]" position="attributes">
+            <attribute name="t-if">not (is_product and line.mix_batch_id)</attribute>
+        </xpath>
+        <xpath expr="//td[@name='line_name_td']//span" position="after">
+            <span t-if="line.get_mix_description()" t-esc="line.get_mix_description()" class="text-muted" dir="auto"/>
+        </xpath>
+    </template>
+</odoo>

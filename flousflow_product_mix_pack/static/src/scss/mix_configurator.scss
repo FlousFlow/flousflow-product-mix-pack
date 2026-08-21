@@ -1,0 +1,16 @@
+// Flous Flow Product Mix & Pack — attribute-picker configurator styles
+
+.o_mix_configurator {
+    .o_mix_picker {
+        background: $o-gray-100;
+    }
+
+    .o_mix_selected_table {
+        margin-bottom: 0;
+    }
+}
+
+// Footer: full-width summary + actions inside the Dialog footer slot.
+.o_mix_footer {
+    width: 100%;
+}

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="flousflow_product_mix_pack.AccountMoveMixAction">
+        <div/>
+    </t>
+
+    <t t-name="flousflow_product_mix_pack.AccountTemplateDialog">
+        <Dialog size="'md'" title="'Select a Product'">
+            <div class="p-3">
+                <select class="form-select" t-on-change="(ev) => this.onTemplateChange(ev)">
+                    <option value="0">Select a mix product...</option>
+                    <t t-foreach="props.templates" t-as="template" t-key="template.id">
+                        <option t-att-value="template.id"><t t-esc="template.display_name"/></option>
+                    </t>
+                </select>
+            </div>
+            <t t-set-slot="footer">
+                <button class="btn btn-secondary" t-on-click="onDiscard">Cancel</button>
+                <button class="btn btn-primary" t-on-click="onConfirm" t-att-disabled="!state.templateId">Continue</button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

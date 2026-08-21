@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_saleorder_document_mix" inherit_id="sale.report_saleorder_document">
+        <!--
+            Same aggregation as the invoice report (Method 1): the quotation /
+            sale order report shows one aggregated line per mix.
+
+            - The mix section line keeps rendering (it already shows the
+              section total = sum of its variant lines).
+            - The mix variant lines are skipped.
+            - The section name is enriched with the variant summary.
+        -->
+        <xpath expr="//tr[@name='tr_product']" position="attributes">
+            <attribute name="t-else"/>
+            <attribute name="t-elif">not line.mix_batch_id</attribute>
+        </xpath>
+        <xpath expr="//td[@name='td_section_name']//span" position="after">
+            <span t-if="line.get_mix_description()" t-esc="line.get_mix_description()" class="text-muted"/>
+        </xpath>
+    </template>
+</odoo>

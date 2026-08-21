@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="product_mix_batch_tree" model="ir.ui.view">
+        <field name="name">product.mix.batch.tree</field>
+        <field name="model">product.mix.batch</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="product_tmpl_id"/>
+                <field name="quantity_rule"/>
+                <field name="total_qty" sum="Total"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'confirmed'"
+                       decoration-info="state == 'done'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="product_mix_batch_form" model="ir.ui.view">
+        <field name="name">product.mix.batch.form</field>
+        <field name="model">product.mix.batch</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_confirm" type="object" string="Confirm"
+                            invisible="state != 'draft'" class="btn-primary"/>
+                    <field name="state" widget="statusbar" options="{'clickable': '1'}"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="product_tmpl_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="quantity_rule"/>
+                            <field name="exact_qty" invisible="quantity_rule != 'exact'"/>
+                            <field name="min_qty" invisible="quantity_rule != 'min' and quantity_rule != 'min_max'"/>
+                            <field name="max_qty" invisible="quantity_rule != 'max' and quantity_rule != 'min_max'"/>
+                            <field name="multiple_qty" invisible="quantity_rule != 'multiple'"/>
+                        </group>
+                        <group>
+                            <field name="total_qty"/>
+                        </group>
+                    </group>
+                    <group string="Lines">
+                        <field name="line_ids">
+                            <list editable="bottom">
+                                <field name="product_id"/>
+                                <field name="product_uom_id"/>
+                                <field name="quantity"/>
+                                <field name="available_qty"/>
+                            </list>
+                        </field>
+                    </group>
+                    <group string="Notes">
+                        <field name="note"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="product_mix_batch_search" model="ir.ui.view">
+        <field name="name">product.mix.batch.search</field>
+        <field name="model">product.mix.batch</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="product_tmpl_id"/>
+                <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <filter name="confirmed" string="Confirmed" domain="[('state', '=', 'confirmed')]"/>
+                <filter name="done" string="Done" domain="[('state', '=', 'done')]"/>
+                <group>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_product" string="Product" context="{'group_by': 'product_tmpl_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_product_mix_batch" model="ir.actions.act_window">
+        <field name="name">Mix Batches</field>
+        <field name="res_model">product.mix.batch</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_product_mix_batch"
+              name="Mix Batches"
+              parent="stock.menu_stock_inventory_control"
+              action="action_product_mix_batch"
+              sequence="30"/>
+</odoo>
