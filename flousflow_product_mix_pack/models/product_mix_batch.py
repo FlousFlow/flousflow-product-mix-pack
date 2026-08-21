@@ -27,6 +27,7 @@ class ProductMixBatch(models.Model):
         ondelete='restrict',
         check_company=True,
         domain="[('mix_enabled', '=', True)]",
+        help=_('The product whose variants are grouped in this mix.'),
     )
     company_id = fields.Many2one(
         comodel_name='res.company',
@@ -39,30 +40,39 @@ class ProductMixBatch(models.Model):
         string=_('Quantity Rule'),
         required=True,
         default='free',
+        help=_(
+            "Rule applied to the total quantity of a mix before it can be "
+            "confirmed."
+        ),
     )
     exact_qty = fields.Float(
         string=_('Exact Qty'),
         default=24.0,
         digits='Product Unit',
+        help=_("Required only when the quantity rule is 'Exact Quantity'."),
     )
     min_qty = fields.Float(
         string=_('Minimum Qty'),
         digits='Product Unit',
+        help=_("Required when the quantity rule is 'Minimum Quantity' or 'Min & Max'."),
     )
     max_qty = fields.Float(
         string=_('Maximum Qty'),
         digits='Product Unit',
+        help=_("Required when the quantity rule is 'Maximum Quantity' or 'Min & Max'."),
     )
     multiple_qty = fields.Float(
         string=_('Multiple Qty'),
         default=1.0,
         digits='Product Unit',
+        help=_("Required when the quantity rule is 'Multiple Of'."),
     )
     total_qty = fields.Float(
         string=_('Total Quantity'),
         compute='_compute_total_qty',
         store=True,
         digits='Product Unit',
+        help=_('Total quantity of all lines in this mix.'),
     )
     state = fields.Selection(
         selection=[
@@ -79,6 +89,7 @@ class ProductMixBatch(models.Model):
         comodel_name='product.mix.batch.line',
         inverse_name='mix_batch_id',
         string=_('Lines'),
+        help=_('The variants selected in this mix and their quantities.'),
     )
     sale_order_ids = fields.Many2many(
         comodel_name='sale.order',

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8"/>
+</head>
+<body>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced" style="max-width: 100%;">
+        <img class="img img-fluid" src="banner.png" alt="Flous Flow Product Mix &amp; Pack" style="width: 100%;"/>
+    </div>
+</section>
+
+<section class="oe_container oe_dark">
+    <div class="oe_row oe_spaced">
+        <h2 class="oe_slogan" style="color:#875A7B;">Variant Mix &amp; Pack — group real variants, never create stock</h2>
+        <h3 class="oe_slogan" style="opacity: 0.7;">A metadata-only "mix" layer on top of your existing product variants, with quantity rules and a fast attribute-driven picker.</h3>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div class="alert alert-info" style="padding: 1em 1.5em;">
+            <i class="fa fa-info-circle"></i>
+            A <b>variant mix</b> groups several real <code>product.product</code> variants of the same
+            <code>product.template</code> under a metadata-only "batch". The mix never creates its own stock,
+            never makes the template stockable by itself and never creates new variants — it only groups the
+            variants you already have.
+        </div>
+    </div>
+</section>
+
+<section class="oe_container oe_dark">
+    <div class="oe_row oe_spaced">
+        <h3 class="oe_slogan">Key Features</h3>
+        <div class="oe_span12">
+            <div class="oe_row">
+                <div class="oe_span4">
+                    <div class="oe_padded">
+                        <h4><i class="fa fa-sliders"></i> Attribute-driven picker</h4>
+                        <p>One dropdown per attribute (Color, Size, ...). Pick values → the single matching
+                        variant is resolved → enter a quantity → <b>Add to Mix</b>. Scales to hundreds of
+                        variants because no full variant list is ever rendered.</p>
+                    </div>
+                </div>
+                <div class="oe_span4">
+                    <div class="oe_padded">
+                        <h4><i class="fa fa-check-square-o"></i> Quantity rules</h4>
+                        <p>Configure <b>Free / Exact / Min / Max / Min &amp; Max / Multiple Of</b> rules on the
+                        product. A mix can only be confirmed when the total quantity satisfies the rule.</p>
+                    </div>
+                </div>
+                <div class="oe_span4">
+                    <div class="oe_padded">
+                        <h4><i class="fa fa-cubes"></i> Sale, Stock, Invoice, Returns</h4>
+                        <p>The same mix flows through the whole chain: Sale Order → Delivery → Invoice → Returns,
+                        all linked by a shared <code>mix_batch_id</code>.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <h3 class="oe_slogan">How it works</h3>
+        <div class="oe_span12">
+            <ul style="font-size: 15px; line-height: 1.8;">
+                <li><b>Enable</b> the <i>Variant Mix</i> option on a product template (a "Variant Mix" tab appears).</li>
+                <li><b>Configure</b> the quantity rule (Free, Exact, Min, Max, Min &amp; Max or Multiple Of).</li>
+                <li>In a <b>Sale Order</b>, <b>Stock Transfer</b> or direct <b>Customer Invoice</b>, press
+                    <b>Add Mix</b> and pick your variants by attribute values.</li>
+                <li>Confirm → one <code>mix_batch_id</code> links one line per selected variant (plus a section
+                    line on documents).</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container oe_dark">
+    <div class="oe_row oe_spaced">
+        <h3 class="oe_slogan">Invoice behaviour (accounting-safe)</h3>
+        <div class="oe_span12">
+            <p style="font-size: 15px;">
+                On the <b>invoice PDF</b> each mix is collapsed into a <b>single line</b> (e.g.
+                <i>"Mix — 2× Black 38, 1× White 40"</i>), while the per-variant lines stay in the database
+                for correct accounting, tax and analytic posting. The same applies to the sale order report.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <h3 class="oe_slogan">Technical principles</h3>
+        <div class="oe_span12">
+            <ul style="font-size: 15px; line-height: 1.8;">
+                <li>No custom attribute models — native <code>product.attribute</code> / <code>product.attribute.value</code>.</li>
+                <li>No core modification — only inheritance and native extension points.</li>
+                <li>No monkey patching.</li>
+                <li>Multi-company safe (<code>check_company</code> / <code>_check_company_auto</code>).</li>
+                <li>Server-side validation through a single entry point (<code>_validate_mix</code>).</li>
+                <li>Full Arabic translation included.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container oe_dark">
+    <div class="oe_row oe_spaced">
+        <h3 class="oe_slogan">Installation</h3>
+        <div class="oe_span12">
+            <ol style="font-size: 15px;">
+                <li>Copy the <code>flousflow_product_mix_pack</code> folder into your addons path.</li>
+                <li>Update the apps list and install <b>Flous Flow Product Mix &amp; Pack</b>.</li>
+            </ol>
+            <p>Requirements: Odoo 19 Community, Python 3.11+.</p>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div class="oe_span12" style="text-align: center;">
+            <h3>Flous Flow</h3>
+            <p>Odoo ERP, accounting and construction solutions.</p>
+            <p><a href="https://flousflow.com" target="_blank">flousflow.com</a></p>
+        </div>
+    </div>
+</section>
+
+</body>
+</html>

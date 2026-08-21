@@ -1,0 +1,814 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* flousflow_product_mix_pack
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20260619\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-08-21 22:46+0000\n"
+"PO-Revision-Date: 2026-08-21 22:46+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: flousflow_product_mix_pack
+#: model_terms:ir.ui.view,arch_db:flousflow_product_mix_pack.view_move_form_mix
+#: model_terms:ir.ui.view,arch_db:flousflow_product_mix_pack.view_picking_form_mix
+msgid "Add Mix"
+msgstr "إضافة مزيج"
+
+#. module: flousflow_product_mix_pack
+#. odoo-javascript
+#: code:addons/flousflow_product_mix_pack/static/src/js/mix_configurator_dialog.xml:0
+msgid "Add to Mix"
+msgstr "أضف إلى المزيج"
+
+#. module: flousflow_product_mix_pack
+#. odoo-javascript
+#: code:addons/flousflow_product_mix_pack/static/src/js/mix_configurator_dialog.xml:0
+msgid "Apply Mix"
+msgstr "تطبيق المزيج"
+
+#. module: flousflow_product_mix_pack
+#. odoo-javascript
+#: code:addons/flousflow_product_mix_pack/static/src/js/mix_configurator_dialog.xml:0
+msgid "Available"
+msgstr "متاح"
+
+#. module: flousflow_product_mix_pack
+#. odoo-python
+#: code:addons/flousflow_product_mix_pack/models/product_mix_batch.py:0
+#: model:ir.model.fields,field_description:flousflow_product_mix_pack.field_product_mix_batch_line__available_qty
+msgid "Available Quantity"
+msgstr "الكمية المتاحة"
+
+#. module: flousflow_product_mix_pack
+#: model:ir.model.fields,help:flousflow_product_mix_pack.field_product_mix_batch_line__available_qty
+msgid ""
+"Available quantity (computed as Quantity On Hand - reserved quantity - quantity to remove)\n"
+"In a context with a single Stock Location, this includes goods stored in this location, or any of its children.\n"
+"In a context with a single Warehouse, this includes goods stored in the Stock Location of this Warehouse, or any of its children.\n"
+"Otherwise, this includes goods stored in any Stock Location with 'internal' type."
+msgstr ""
+"الكمية المتاحة (تُحسب ككمية في المخزون - الكمية المحجوزة - الكمية المطلوب إزالتها)\n"
+"في سياق موقع مخزون واحد، يشمل ذلك البضائع المخزنة في هذا الموقع أو أي من مواقعه الفرعية.\n"
+"في سياق مخزن واحد، يشمل ذلك البضائع المخزنة في موقع المخزون الخاص بهذا المخزن أو أي من مواقعه الفرعية.\n"
+"خلاف ذلك، يشمل ذلك البضائع المخزنة في أي موقع مخزون من النوع 'داخلي'."
+
+#. module: flousflow_product_mix_pack
+#. odoo-javascript
+#: code:addons/flousflow_product_mix_pack/static/src/js/mix_configurator_dialog.xml:0
+msgid "Available:"
+msgstr "متاح:"
+
+#. module: flousflow_product_mix_pack
+#. odoo-javascript
+#: code:addons/flousflow_product_mix_pack/static/src/js/account_move_mix.xml:0
+#: code:addons/flousflow_product_mix_pack/static/src/js/mix_configurator_dialog.xml:0
+#: code:addons/flousflow_product_mix_pack/static/src/js/stock_picking_mix.xml:0
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: flousflow_product_mix_pack
+#. odoo-python
+#: code:addons/flousflow_product_mix_pack/models/product_mix_batch.py:0
+#: model:ir.model.fields,field_description:flousflow_product_mix_pack.field_product_mix_batch__company_id
+#: model:ir.model.fields,field_description:flousflow_product_mix_pack.field_product_mix_batch_line__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: flousflow_product_mix_pack
+#: model_terms:ir.ui.view,arch_db:flousflow_product_mix_pack.product_mix_batch_form
+msgid "Confirm"
+msgstr "تأكيد"
+
+#. module: flousflow_product_mix_pack
+#: model:ir.model.fields.selection,name:flousflow_product_mix_pack.selection__product_mix_batch__state__confirmed
+#: model_terms:ir.ui.view,arch_db:flousflow_product_mix_pack.product_mix_batch_search
+msgid "Confirmed"
+msgstr "مؤكد"
+
+#. module: flousflow_product_mix_pack
+#. odoo-javascript
+#: code:addons/flousflow_product_mix_pack/static/src/js/account_move_mix.xml:0
+#: code:addons/flousflow_product_mix_pack/static/src/js/stock_picking_mix.xml:0
+msgid "Continue"
+msgstr "استمرار"
+
+#. module: flousflow_product_mix_pack
+#: model:ir.model.fields,field_description:flousflow_product_mix_pack.field_product_mix_batch__create_uid
+#: model:ir.model.fields,field_description:flousflow_product_mix_pack.field_product_mix_batch_line__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: flousflow_product_mix_pack
+#: model:ir.model.fields,field_description:flousflow_product_mix_pack.field_product_mix_batch__create_date
+#: model:ir.model.fields,field_description:flousflow_product_mix_pack.field_product_mix_batch_line__create_date
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: flousflow_product_mix_pack
+#: model:ir.model.fields,help:flousflow_product_mix_pack.field_product_mix_batch_line__product_uom_id
+msgid "Default unit of measure used for all stock operations."
+msgstr "وحدة القياس الافتراضية المستخدمة لجميع عمليات المخزون."
+
+#. module: flousflow_product_mix_pack
+#: model:ir.model.fields,field_description:flousflow_product_mix_pack.field_account_move__display_name
+#: model:ir.model.fields,field_description:flousflow_product_mix_pack.field_account_move_line__display_name
+#: model:ir.model.fields,field_description:flousflow_product_mix_pack.field_product_mix_batch__display_name
+#: model:ir.model.fields,field_description:flousflow_product_mix_pack.field_product_mix_batch_line__display_name
+#: model:ir.model.fields,field_description:flousflow_product_mix_pack.field_product_template__display_name
+#: model:ir.model.fields,field_description:flousflow_product_mix_pack.field_sale_order__display_name
+#: model:ir.model.fields,field_description:flousflow_product_mix_pack.field_sale_order_line__display_name
+#: model:ir.model.fields,field_description:flousflow_product_mix_pack.field_stock_move__display_name
+#: model:ir.model.fields,field_description:flousflow_product_mix_pack.field_stock_picking__display_name
+#: model:ir.model.fields,field_description:flousflow_product_mix_pack.field_stock_return_picking_line__display_name
+#: model:ir.model.fields,field_description:flousflow_product_mix_pack.field_stock_rule__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: flousflow_product_mix_pack
+#: model:ir.model.fields.selection,name:flousflow_product_mix_pack.selection__product_mix_batch__state__done
+#: model_terms:ir.ui.view,arch_db:flousflow_product_mix_pack.product_mix_batch_search
+msgid "Done"
+msgstr "منتهي"
+
+#. module: flousflow_product_mix_pack
+#: model:ir.model.fields.selection,name:flousflow_product_mix_pack.selection__product_mix_batch__state__draft
+#: model_terms:ir.ui.view,arch_db:flousflow_product_mix_pack.product_mix_batch_search
+msgid "Draft"
+msgstr "مسودة"
+
+#. module: flousflow_product_mix_pack
+#. odoo-javascript
+#: code:addons/flousflow_product_mix_pack/static/src/js/sale_product_field_patch.js:0
+msgid "Edit Configuration"
+msgstr "تحرير التهيئة"
+
+#. module: flousflow_product_mix_pack
+#. odoo-javascript
+#: code:addons/flousflow_product_mix_pack/static/src/js/sale_product_field_patch.js:0
+#: model_terms:ir.ui.view,arch_db:flousflow_product_mix_pack.view_move_form_mix
+#: model_terms:ir.ui.view,arch_db:flousflow_product_mix_pack.view_picking_form_mix
+msgid "Edit Mix"
+msgstr "تحرير المزيج"
+
+#. module: flousflow_product_mix_pack
+#. odoo-python
+#: code:addons/flousflow_product_mix_pack/models/product_template.py:0
+#: model:ir.model.fields,field_description:flousflow_product_mix_pack.field_product_product__mix_enabled
+#: model:ir.model.fields,field_description:flousflow_product_mix_pack.field_product_template__mix_enabled
+msgid "Enable Variant Mix"
+msgstr "تفعيل مزيج المتغيرات"
+
+#. module: flousflow_product_mix_pack
+#. odoo-python
+#: code:addons/flousflow_product_mix_pack/models/product_mix_batch.py:0
+#: code:addons/flousflow_product_mix_pack/models/product_template.py:0
+#: model:ir.model.fields,field_description:flousflow_product_mix_pack.field_product_mix_batch__exact_qty
+#: model:ir.model.fields,field_description:flousflow_product_mix_pack.field_product_product__mix_exact_qty
+#: model:ir.model.fields,field_description:flousflow_product_mix_pack.field_product_template__mix_exact_qty
+msgid "Exact Qty"
+msgstr "الكمية المحددة"
+
+#. module: flousflow_product_mix_pack
+#: model:ir.model.fields.selection,name:flousflow_product_mix_pack.selection__product_mix_batch__quantity_rule__exact
+#: model:ir.model.fields.selection,name:flousflow_product_mix_pack.selection__product_template__mix_quantity_rule__exact
+msgid "Exact Quantity"
+msgstr "كمية محددة"
+
+#. module: flousflow_product_mix_pack
+#: model:ir.model.fields.selection,name:flousflow_product_mix_pack.selection__product_mix_batch__quantity_rule__free
+#: model:ir.model.fields.selection,name:flousflow_product_mix_pack.selection__product_template__mix_quantity_rule__free
+msgid "Free"
+msgstr "حر"
+
+#. module: flousflow_product_mix_pack
+#: model:ir.model.fields,field_description:flousflow_product_mix_pack.field_account_move__id
+#: model:ir.model.fields,field_description:flousflow_product_mix_pack.field_account_move_line__id
+#: model:ir.model.fields,field_description:flousflow_product_mix_pack.field_product_mix_batch__id
+#: model:ir.model.fields,field_description:flousflow_product_mix_pack.field_product_mix_batch_line__id
+#: model:ir.model.fields,field_description:flousflow_product_mix_pack.field_product_template__id
+#: model:ir.model.fields,field_description:flousflow_product_mix_pack.field_sale_order__id
+#: model:ir.model.fields,field_description:flousflow_product_mix_pack.field_sale_order_line__id
+#: model:ir.model.fields,field_description:flousflow_product_mix_pack.field_stock_move__id
+#: model:ir.model.fields,field_description:flousflow_product_mix_pack.field_stock_picking__id
+#: model:ir.model.fields,field_description:flousflow_product_mix_pack.field_stock_return_picking_line__id
+#: model:ir.model.fields,field_description:flousflow_product_mix_pack.field_stock_rule__id
+msgid "ID"
+msgstr "المعرف"
+
+#. module: flousflow_product_mix_pack
+#. odoo-python
+#: code:addons/flousflow_product_mix_pack/models/product_mix_batch.py:0
+#: model:ir.model.fields,field_description:flousflow_product_mix_pack.field_product_mix_batch__invoice_count
+msgid "Invoice Count"
+msgstr "عدد الفواتير"
+
+#. module: flousflow_product_mix_pack
+#. odoo-python
+#: code:addons/flousflow_product_mix_pack/models/product_mix_batch.py:0
+#: model:ir.model.fields,field_description:flousflow_product_mix_pack.field_product_mix_batch__invoice_ids
+#: model_terms:ir.ui.view,arch_db:flousflow_product_mix_pack.product_mix_batch_form_account
+msgid "Invoices"
+msgstr "الفواتير"
+
+#. module: flousflow_product_mix_pack
+#. odoo-python
+#: code:addons/flousflow_product_mix_pack/models/sale_order_line.py:0
+#: model:ir.model.fields,field_description:flousflow_product_mix_pack.field_sale_order_line__is_mix_product
+msgid "Is Mix Product"
+msgstr "منتج مزيج"
+
+#. module: flousflow_product_mix_pack
+#: model:ir.model,name:flousflow_product_mix_pack.model_account_move
+msgid "Journal Entry"
+msgstr "قيد اليومية"
+
+#. module: flousflow_product_mix_pack
+#: model:ir.model,name:flousflow_product_mix_pack.model_account_move_line
+msgid "Journal Item"
+msgstr "بند اليومية"
+
+#. module: flousflow_product_mix_pack
+#: model:ir.model.fields,field_description:flousflow_product_mix_pack.field_product_mix_batch__write_uid
+#: model:ir.model.fields,field_description:flousflow_product_mix_pack.field_product_mix_batch_line__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: flousflow_product_mix_pack
+#: model:ir.model.fields,field_description:flousflow_product_mix_pack.field_product_mix_batch__write_date
+#: model:ir.model.fields,field_description:flousflow_product_mix_pack.field_product_mix_batch_line__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: flousflow_product_mix_pack
+#. odoo-python
+#: code:addons/flousflow_product_mix_pack/models/product_mix_batch.py:0
+#: model:ir.model.fields,field_description:flousflow_product_mix_pack.field_product_mix_batch__line_ids
+#: model_terms:ir.ui.view,arch_db:flousflow_product_mix_pack.product_mix_batch_form
+msgid "Lines"
+msgstr "البنود"
+
+#. module: flousflow_product_mix_pack
+#. odoo-javascript
+#: code:addons/flousflow_product_mix_pack/static/src/js/mix_configurator_dialog.xml:0
+msgid "Matched"
+msgstr "مطابق"
+
+#. module: flousflow_product_mix_pack
+#. odoo-python
+#: code:addons/flousflow_product_mix_pack/models/product_mix_batch.py:0
+#: code:addons/flousflow_product_mix_pack/models/product_template.py:0
+#: model:ir.model.fields,field_description:flousflow_product_mix_pack.field_product_mix_batch__max_qty
+#: model:ir.model.fields,field_description:flousflow_product_mix_pack.field_product_product__mix_max_qty
+#: model:ir.model.fields,field_description:flousflow_product_mix_pack.field_product_template__mix_max_qty
+msgid "Maximum Qty"
+msgstr "الكمية القصوى"
+
+#. module: flousflow_product_mix_pack
+#: model:ir.model.fields.selection,name:flousflow_product_mix_pack.selection__product_mix_batch__quantity_rule__max
+#: model:ir.model.fields.selection,name:flousflow_product_mix_pack.selection__product_template__mix_quantity_rule__max
+msgid "Maximum Quantity"
+msgstr "الكمية القصوى"
+
+#. module: flousflow_product_mix_pack
+#: model:ir.model.fields.selection,name:flousflow_product_mix_pack.selection__product_mix_batch__quantity_rule__min_max
+#: model:ir.model.fields.selection,name:flousflow_product_mix_pack.selection__product_template__mix_quantity_rule__min_max
+msgid "Min & Max"
+msgstr "حد أدنى وأقصى"
+
+#. module: flousflow_product_mix_pack
+#. odoo-python
+#: code:addons/flousflow_product_mix_pack/models/product_mix_batch.py:0
+#: code:addons/flousflow_product_mix_pack/models/product_template.py:0
+#: model:ir.model.fields,field_description:flousflow_product_mix_pack.field_product_mix_batch__min_qty
+#: model:ir.model.fields,field_description:flousflow_product_mix_pack.field_product_product__mix_min_qty
+#: model:ir.model.fields,field_description:flousflow_product_mix_pack.field_product_template__mix_min_qty
+msgid "Minimum Qty"
+msgstr "الكمية الدنيا"
+
+#. module: flousflow_product_mix_pack
+#: model:ir.model.fields.selection,name:flousflow_product_mix_pack.selection__product_mix_batch__quantity_rule__min
+#: model:ir.model.fields.selection,name:flousflow_product_mix_pack.selection__product_template__mix_quantity_rule__min
+msgid "Minimum Quantity"
+msgstr "الكمية الدنيا"
+
+#. module: flousflow_product_mix_pack
+#. odoo-python
+#: code:addons/flousflow_product_mix_pack/models/account_move.py:0
+#: code:addons/flousflow_product_mix_pack/models/product_mix_batch.py:0
+#: code:addons/flousflow_product_mix_pack/models/sale_order_line.py:0
+#: code:addons/flousflow_product_mix_pack/models/stock_move.py:0
+#: model:ir.model.fields,field_description:flousflow_product_mix_pack.field_account_move_line__mix_batch_id
+#: model:ir.model.fields,field_description:flousflow_product_mix_pack.field_product_mix_batch_line__mix_batch_id
+#: model:ir.model.fields,field_description:flousflow_product_mix_pack.field_sale_order_line__mix_batch_id
+#: model:ir.model.fields,field_description:flousflow_product_mix_pack.field_stock_move__mix_batch_id
+msgid "Mix Batch"
+msgstr "دفعة المزيج"
+
+#. module: flousflow_product_mix_pack
+#: model:ir.actions.act_window,name:flousflow_product_mix_pack.action_product_mix_batch
+#: model:ir.ui.menu,name:flousflow_product_mix_pack.menu_product_mix_batch
+msgid "Mix Batches"
+msgstr "دفعات المزيج"
+
+#. module: flousflow_product_mix_pack
+#. odoo-python
+#: code:addons/flousflow_product_mix_pack/models/product_template.py:0
+#: model:ir.model.fields,field_description:flousflow_product_mix_pack.field_product_product__mix_quantity_rule
+#: model:ir.model.fields,field_description:flousflow_product_mix_pack.field_product_template__mix_quantity_rule
+msgid "Mix Quantity Rule"
+msgstr "قاعدة كمية المزيج"
+
+#. module: flousflow_product_mix_pack
+#. odoo-python
+#: code:addons/flousflow_product_mix_pack/models/account_move.py:0
+#: code:addons/flousflow_product_mix_pack/models/sale_order.py:0
+msgid "Mix: %(product)s"
+msgstr "مزيج: %(product)s"
+
+#. module: flousflow_product_mix_pack
+#: model:ir.model.fields.selection,name:flousflow_product_mix_pack.selection__product_mix_batch__quantity_rule__multiple
+#: model:ir.model.fields.selection,name:flousflow_product_mix_pack.selection__product_template__mix_quantity_rule__multiple
+msgid "Multiple Of"
+msgstr "مضاعفات"
+
+#. module: flousflow_product_mix_pack
+#. odoo-python
+#: code:addons/flousflow_product_mix_pack/models/product_mix_batch.py:0
+#: code:addons/flousflow_product_mix_pack/models/product_template.py:0
+#: model:ir.model.fields,field_description:flousflow_product_mix_pack.field_product_mix_batch__multiple_qty
+#: model:ir.model.fields,field_description:flousflow_product_mix_pack.field_product_product__mix_multiple_qty
+#: model:ir.model.fields,field_description:flousflow_product_mix_pack.field_product_template__mix_multiple_qty
+msgid "Multiple Qty"
+msgstr "كمية المضاعفة"
+
+#. module: flousflow_product_mix_pack
+#. odoo-python
+#: code:addons/flousflow_product_mix_pack/models/product_mix_batch.py:0
+msgid "New"
+msgstr "جديد"
+
+#. module: flousflow_product_mix_pack
+#. odoo-javascript
+#: code:addons/flousflow_product_mix_pack/static/src/js/mix_configurator_dialog.xml:0
+msgid "No variant matches this combination."
+msgstr "لا يوجد متغير يطابق هذه التركيبة."
+
+#. module: flousflow_product_mix_pack
+#. odoo-javascript
+#: code:addons/flousflow_product_mix_pack/static/src/js/mix_configurator_dialog.xml:0
+msgid "Not matched"
+msgstr "غير مطابق"
+
+#. module: flousflow_product_mix_pack
+#. odoo-python
+#: code:addons/flousflow_product_mix_pack/models/product_mix_batch.py:0
+#: model:ir.model.fields,field_description:flousflow_product_mix_pack.field_product_mix_batch__note
+msgid "Note"
+msgstr "ملاحظة"
+
+#. module: flousflow_product_mix_pack
+#: model_terms:ir.ui.view,arch_db:flousflow_product_mix_pack.product_mix_batch_form
+msgid "Notes"
+msgstr "ملاحظات"
+
+#. module: flousflow_product_mix_pack
+#. odoo-javascript
+#: code:addons/flousflow_product_mix_pack/static/src/js/mix_configurator_dialog.xml:0
+msgid "PCS"
+msgstr "قطعة"
+
+#. module: flousflow_product_mix_pack
+#. odoo-python
+#: code:addons/flousflow_product_mix_pack/models/product_mix_batch.py:0
+msgid "Please add at least one variant line to the mix."
+msgstr "يرجى إضافة بند متغير واحد على الأقل إلى المزيج."
+
+#. module: flousflow_product_mix_pack
+#. odoo-python
+#: code:addons/flousflow_product_mix_pack/models/account_move.py:0
+#: code:addons/flousflow_product_mix_pack/models/sale_order.py:0
+#: code:addons/flousflow_product_mix_pack/models/stock_picking.py:0
+msgid "Please select at least one variant with a positive quantity."
+msgstr "يرجى اختيار متغير واحد على الأقل بكمية موجبة."
+
+#. module: flousflow_product_mix_pack
+#. odoo-python
+#: code:addons/flousflow_product_mix_pack/models/product_mix_batch.py:0
+#: model:ir.model,name:flousflow_product_mix_pack.model_product_template
+#: model:ir.model.fields,field_description:flousflow_product_mix_pack.field_product_mix_batch__product_tmpl_id
+#: model_terms:ir.ui.view,arch_db:flousflow_product_mix_pack.product_mix_batch_search
+msgid "Product"
+msgstr "المنتج"
+
+#. module: flousflow_product_mix_pack
+#: model:ir.model,name:flousflow_product_mix_pack.model_product_mix_batch
+msgid "Product Mix Batch"
+msgstr "دفعة مزيج المنتج"
+
+#. module: flousflow_product_mix_pack
+#: model:ir.model,name:flousflow_product_mix_pack.model_product_mix_batch_line
+msgid "Product Mix Batch Line"
+msgstr "بند دفعة مزيج المنتج"
+
+#. module: flousflow_product_mix_pack
+#. odoo-javascript
+#: code:addons/flousflow_product_mix_pack/static/src/js/mix_configurator_dialog.xml:0
+msgid "Qty"
+msgstr "الكمية"
+
+#. module: flousflow_product_mix_pack
+#. odoo-javascript
+#. odoo-python
+#: code:addons/flousflow_product_mix_pack/models/product_mix_batch.py:0
+#: code:addons/flousflow_product_mix_pack/static/src/js/mix_configurator_dialog.xml:0
+#: model:ir.model.fields,field_description:flousflow_product_mix_pack.field_product_mix_batch_line__quantity
+msgid "Quantity"
+msgstr "الكمية"
+
+#. module: flousflow_product_mix_pack
+#. odoo-python
+#: code:addons/flousflow_product_mix_pack/models/product_mix_batch.py:0
+#: model:ir.model.fields,field_description:flousflow_product_mix_pack.field_product_mix_batch__quantity_rule
+msgid "Quantity Rule"
+msgstr "قاعدة الكمية"
+
+#. module: flousflow_product_mix_pack
+#. odoo-python
+#: code:addons/flousflow_product_mix_pack/models/product_mix_batch.py:0
+#: model:ir.model.fields,field_description:flousflow_product_mix_pack.field_product_mix_batch__name
+msgid "Reference"
+msgstr "المرجع"
+
+#. module: flousflow_product_mix_pack
+#. odoo-python
+#: code:addons/flousflow_product_mix_pack/models/product_mix_batch.py:0
+#: code:addons/flousflow_product_mix_pack/models/product_template.py:0
+#: model:ir.model.fields,help:flousflow_product_mix_pack.field_product_product__mix_exact_qty
+#: model:ir.model.fields,help:flousflow_product_mix_pack.field_product_template__mix_exact_qty
+msgid "Required only when the quantity rule is 'Exact Quantity'."
+msgstr "مطلوب فقط عندما تكون قاعدة الكمية 'كمية محددة'."
+
+#. module: flousflow_product_mix_pack
+#. odoo-python
+#: code:addons/flousflow_product_mix_pack/models/product_mix_batch.py:0
+#: code:addons/flousflow_product_mix_pack/models/product_template.py:0
+#: model:ir.model.fields,help:flousflow_product_mix_pack.field_product_product__mix_max_qty
+#: model:ir.model.fields,help:flousflow_product_mix_pack.field_product_template__mix_max_qty
+msgid "Required when the quantity rule is 'Maximum Quantity' or 'Min & Max'."
+msgstr "مطلوب عندما تكون قاعدة الكمية 'الكمية القصوى' أو 'حد أدنى وأقصى'."
+
+#. module: flousflow_product_mix_pack
+#. odoo-python
+#: code:addons/flousflow_product_mix_pack/models/product_mix_batch.py:0
+#: code:addons/flousflow_product_mix_pack/models/product_template.py:0
+#: model:ir.model.fields,help:flousflow_product_mix_pack.field_product_product__mix_min_qty
+#: model:ir.model.fields,help:flousflow_product_mix_pack.field_product_template__mix_min_qty
+msgid "Required when the quantity rule is 'Minimum Quantity' or 'Min & Max'."
+msgstr "مطلوب عندما تكون قاعدة الكمية 'الكمية الدنيا' أو 'حد أدنى وأقصى'."
+
+#. module: flousflow_product_mix_pack
+#. odoo-python
+#: code:addons/flousflow_product_mix_pack/models/product_mix_batch.py:0
+#: code:addons/flousflow_product_mix_pack/models/product_template.py:0
+#: model:ir.model.fields,help:flousflow_product_mix_pack.field_product_product__mix_multiple_qty
+#: model:ir.model.fields,help:flousflow_product_mix_pack.field_product_template__mix_multiple_qty
+msgid "Required when the quantity rule is 'Multiple Of'."
+msgstr "مطلوب عندما تكون قاعدة الكمية 'مضاعفات'."
+
+#. module: flousflow_product_mix_pack
+#. odoo-python
+#: code:addons/flousflow_product_mix_pack/models/product_mix_batch.py:0
+#: model:ir.model.fields,field_description:flousflow_product_mix_pack.field_product_mix_batch__return_picking_count
+msgid "Return Count"
+msgstr "عدد المرتجعات"
+
+#. module: flousflow_product_mix_pack
+#: model:ir.model,name:flousflow_product_mix_pack.model_stock_return_picking_line
+msgid "Return Picking Line"
+msgstr "بند تحويل الإرجاع"
+
+#. module: flousflow_product_mix_pack
+#. odoo-python
+#: code:addons/flousflow_product_mix_pack/models/product_mix_batch.py:0
+#: model:ir.model.fields,field_description:flousflow_product_mix_pack.field_product_mix_batch__return_picking_ids
+#: model_terms:ir.ui.view,arch_db:flousflow_product_mix_pack.product_mix_batch_form_stock
+msgid "Returns"
+msgstr "المرتجعات"
+
+#. module: flousflow_product_mix_pack
+#. odoo-python
+#: code:addons/flousflow_product_mix_pack/models/product_mix_batch.py:0
+#: model:ir.model.fields,field_description:flousflow_product_mix_pack.field_product_mix_batch__return_summary_text
+#: model_terms:ir.ui.view,arch_db:flousflow_product_mix_pack.product_mix_batch_form_stock
+msgid "Returns Summary"
+msgstr "ملخص المرتجعات"
+
+#. module: flousflow_product_mix_pack
+#. odoo-python
+#: code:addons/flousflow_product_mix_pack/models/product_mix_batch.py:0
+#: code:addons/flousflow_product_mix_pack/models/product_template.py:0
+#: model:ir.model.fields,help:flousflow_product_mix_pack.field_product_product__mix_quantity_rule
+#: model:ir.model.fields,help:flousflow_product_mix_pack.field_product_template__mix_quantity_rule
+msgid ""
+"Rule applied to the total quantity of a mix before it can be confirmed."
+msgstr "القاعدة المطبقة على الكمية الإجمالية للمزيج قبل تأكيده."
+
+#. module: flousflow_product_mix_pack
+#: model_terms:ir.ui.view,arch_db:flousflow_product_mix_pack.product_mix_batch_form_sale
+msgid "Sales"
+msgstr "المبيعات"
+
+#. module: flousflow_product_mix_pack
+#: model:ir.model,name:flousflow_product_mix_pack.model_sale_order
+msgid "Sales Order"
+msgstr "أمر البيع"
+
+#. module: flousflow_product_mix_pack
+#. odoo-python
+#: code:addons/flousflow_product_mix_pack/models/product_mix_batch.py:0
+#: model:ir.model.fields,field_description:flousflow_product_mix_pack.field_product_mix_batch__sale_order_count
+msgid "Sales Order Count"
+msgstr "عدد أوامر البيع"
+
+#. module: flousflow_product_mix_pack
+#: model:ir.model,name:flousflow_product_mix_pack.model_sale_order_line
+msgid "Sales Order Line"
+msgstr "بند أمر البيع"
+
+#. module: flousflow_product_mix_pack
+#. odoo-python
+#: code:addons/flousflow_product_mix_pack/models/product_mix_batch.py:0
+#: model:ir.model.fields,field_description:flousflow_product_mix_pack.field_product_mix_batch__sale_order_ids
+msgid "Sales Orders"
+msgstr "أوامر البيع"
+
+#. module: flousflow_product_mix_pack
+#. odoo-javascript
+#: code:addons/flousflow_product_mix_pack/static/src/js/account_move_mix.xml:0
+#: code:addons/flousflow_product_mix_pack/static/src/js/stock_picking_mix.xml:0
+msgid "Select a mix product..."
+msgstr "اختر منتج مزيج..."
+
+#. module: flousflow_product_mix_pack
+#. odoo-javascript
+#: code:addons/flousflow_product_mix_pack/static/src/js/mix_configurator_dialog.xml:0
+msgid "Select attributes above, then press \"Add to Mix\"."
+msgstr "اختر الخصائص أعلاه، ثم اضغط \"أضف إلى المزيج\"."
+
+#. module: flousflow_product_mix_pack
+#. odoo-javascript
+#: code:addons/flousflow_product_mix_pack/static/src/js/mix_configurator_dialog.xml:0
+msgid "Select..."
+msgstr "اختر..."
+
+#. module: flousflow_product_mix_pack
+#. odoo-python
+#: code:addons/flousflow_product_mix_pack/models/product_mix_batch.py:0
+#: model:ir.model.fields,field_description:flousflow_product_mix_pack.field_product_mix_batch__state
+#: model_terms:ir.ui.view,arch_db:flousflow_product_mix_pack.product_mix_batch_search
+msgid "Status"
+msgstr "الحالة"
+
+#. module: flousflow_product_mix_pack
+#: model:ir.model,name:flousflow_product_mix_pack.model_stock_move
+msgid "Stock Move"
+msgstr "حركة المخزون"
+
+#. module: flousflow_product_mix_pack
+#: model:ir.model,name:flousflow_product_mix_pack.model_stock_rule
+msgid "Stock Rule"
+msgstr "قاعدة المخزون"
+
+#. module: flousflow_product_mix_pack
+#. odoo-python
+#: code:addons/flousflow_product_mix_pack/models/product_mix_batch.py:0
+msgid "The multiple quantity must be greater than zero."
+msgstr "كمية المضاعفة يجب أن تكون أكبر من صفر."
+
+#. module: flousflow_product_mix_pack
+#. odoo-python
+#: code:addons/flousflow_product_mix_pack/models/product_mix_batch.py:0
+msgid "The product whose variants are grouped in this mix."
+msgstr "المنتج الذي يتم تجميع متغيراته في هذا المزيج."
+
+#. module: flousflow_product_mix_pack
+#. odoo-python
+#: code:addons/flousflow_product_mix_pack/models/product_mix_batch.py:0
+msgid "The quantity for variant %(variant)s must be greater than zero."
+msgstr "كمية المتغير %(variant)s يجب أن تكون أكبر من صفر."
+
+#. module: flousflow_product_mix_pack
+#. odoo-python
+#: code:addons/flousflow_product_mix_pack/models/product_mix_batch.py:0
+#: model:ir.model.constraint,message:flousflow_product_mix_pack.constraint_product_mix_batch_line_product_uniq
+msgid "The same variant cannot be added twice to the same mix."
+msgstr "لا يمكن إضافة نفس المتغير مرتين إلى نفس المزيج."
+
+#. module: flousflow_product_mix_pack
+#. odoo-python
+#: code:addons/flousflow_product_mix_pack/models/product_mix_batch.py:0
+msgid "The selected mix must contain at least %(qty)s units."
+msgstr "المزيج المحدد يجب أن يحتوي على %(qty)s وحدة على الأقل."
+
+#. module: flousflow_product_mix_pack
+#. odoo-python
+#: code:addons/flousflow_product_mix_pack/models/product_mix_batch.py:0
+msgid "The selected mix must contain at most %(qty)s units."
+msgstr "المزيج المحدد يجب أن يحتوي على %(qty)s وحدة على الأكثر."
+
+#. module: flousflow_product_mix_pack
+#. odoo-python
+#: code:addons/flousflow_product_mix_pack/models/product_mix_batch.py:0
+msgid "The selected mix must contain exactly %(qty)s units."
+msgstr "المزيج المحدد يجب أن يحتوي على %(qty)s وحدة بالضبط."
+
+#. module: flousflow_product_mix_pack
+#. odoo-python
+#: code:addons/flousflow_product_mix_pack/models/product_mix_batch.py:0
+msgid "The selected mix quantity must be a multiple of %(qty)s units."
+msgstr "كمية المزيج المحددة يجب أن تكون من مضاعفات %(qty)s وحدة."
+
+#. module: flousflow_product_mix_pack
+#. odoo-python
+#: code:addons/flousflow_product_mix_pack/models/account_move.py:0
+#: code:addons/flousflow_product_mix_pack/models/sale_order.py:0
+#: code:addons/flousflow_product_mix_pack/models/stock_picking.py:0
+msgid "The selected product does not have the variant mix enabled."
+msgstr "المنتج المحدد غير مفعّل عليه مزيج المتغيرات."
+
+#. module: flousflow_product_mix_pack
+#. odoo-python
+#: code:addons/flousflow_product_mix_pack/models/product_mix_batch.py:0
+msgid "The variant %(variant)s does not belong to the product %(product)s."
+msgstr "المتغير %(variant)s لا ينتمي إلى المنتج %(product)s."
+
+#. module: flousflow_product_mix_pack
+#. odoo-python
+#: code:addons/flousflow_product_mix_pack/models/product_mix_batch.py:0
+msgid "The variant %(variant)s is archived and cannot be used in a mix."
+msgstr "المتغير %(variant)s مؤرشف ولا يمكن استخدامه في المزيج."
+
+#. module: flousflow_product_mix_pack
+#. odoo-python
+#: code:addons/flousflow_product_mix_pack/models/product_mix_batch.py:0
+msgid ""
+"The variant %(variant)s is not a valid combination of the product "
+"%(product)s."
+msgstr "المتغير %(variant)s ليس تركيبًا صالحًا للمنتج %(product)s."
+
+#. module: flousflow_product_mix_pack
+#. odoo-python
+#: code:addons/flousflow_product_mix_pack/models/account_move.py:0
+#: code:addons/flousflow_product_mix_pack/models/sale_order.py:0
+#: code:addons/flousflow_product_mix_pack/models/stock_picking.py:0
+msgid "The variant mix no longer exists."
+msgstr "مزيج المتغيرات لم يعد موجودًا."
+
+#. module: flousflow_product_mix_pack
+#. odoo-python
+#: code:addons/flousflow_product_mix_pack/models/product_mix_batch.py:0
+msgid "The variants selected in this mix and their quantities."
+msgstr "المتغيرات المختارة في هذا المزيج وكمياتها."
+
+#. module: flousflow_product_mix_pack
+#: model_terms:ir.ui.view,arch_db:flousflow_product_mix_pack.product_mix_batch_tree
+msgid "Total"
+msgstr "الإجمالي"
+
+#. module: flousflow_product_mix_pack
+#. odoo-python
+#: code:addons/flousflow_product_mix_pack/models/product_mix_batch.py:0
+#: model:ir.model.fields,field_description:flousflow_product_mix_pack.field_product_mix_batch__total_qty
+msgid "Total Quantity"
+msgstr "الكمية الإجمالية"
+
+#. module: flousflow_product_mix_pack
+#. odoo-javascript
+#: code:addons/flousflow_product_mix_pack/static/src/js/mix_configurator_dialog.xml:0
+msgid "Total Selected:"
+msgstr "الإجمالي المحدد:"
+
+#. module: flousflow_product_mix_pack
+#. odoo-python
+#: code:addons/flousflow_product_mix_pack/models/product_mix_batch.py:0
+msgid "Total quantity of all lines in this mix."
+msgstr "الكمية الإجمالية لجميع بنود هذا المزيج."
+
+#. module: flousflow_product_mix_pack
+#: model:ir.model,name:flousflow_product_mix_pack.model_stock_picking
+msgid "Transfer"
+msgstr "تحويل"
+
+#. module: flousflow_product_mix_pack
+#. odoo-python
+#: code:addons/flousflow_product_mix_pack/models/product_mix_batch.py:0
+#: model:ir.model.fields,field_description:flousflow_product_mix_pack.field_product_mix_batch__picking_count
+msgid "Transfer Count"
+msgstr "عدد التحويلات"
+
+#. module: flousflow_product_mix_pack
+#. odoo-python
+#: code:addons/flousflow_product_mix_pack/models/product_mix_batch.py:0
+#: model:ir.model.fields,field_description:flousflow_product_mix_pack.field_product_mix_batch__picking_ids
+#: model_terms:ir.ui.view,arch_db:flousflow_product_mix_pack.product_mix_batch_form_stock
+msgid "Transfers"
+msgstr "التحويلات"
+
+#. module: flousflow_product_mix_pack
+#. odoo-python
+#: code:addons/flousflow_product_mix_pack/models/product_mix_batch.py:0
+#: model:ir.model.fields,field_description:flousflow_product_mix_pack.field_product_mix_batch_line__product_uom_id
+msgid "Unit of Measure"
+msgstr "وحدة القياس"
+
+#. module: flousflow_product_mix_pack
+#. odoo-javascript
+#. odoo-python
+#: code:addons/flousflow_product_mix_pack/models/product_mix_batch.py:0
+#: code:addons/flousflow_product_mix_pack/static/src/js/mix_configurator_dialog.xml:0
+#: model:ir.model.fields,field_description:flousflow_product_mix_pack.field_product_mix_batch_line__product_id
+msgid "Variant"
+msgstr "المتغير"
+
+#. module: flousflow_product_mix_pack
+#: model_terms:ir.ui.view,arch_db:flousflow_product_mix_pack.product_template_form_view_mix
+msgid "Variant Mix"
+msgstr "مزيج المتغيرات"
+
+#. module: flousflow_product_mix_pack
+#. odoo-python
+#: code:addons/flousflow_product_mix_pack/models/product_template.py:0
+#: model:ir.model.fields,help:flousflow_product_mix_pack.field_product_product__mix_enabled
+#: model:ir.model.fields,help:flousflow_product_mix_pack.field_product_template__mix_enabled
+#: model:ir.model.fields,help:flousflow_product_mix_pack.field_sale_order_line__is_mix_product
+msgid ""
+"When enabled, this product becomes eligible for a variant mix: a grouping of"
+" its existing variants that never creates new stock nor new variants. When "
+"disabled, the product behaves exactly like a standard Odoo product."
+msgstr ""
+"عند التفعيل، يصبح هذا المنتج مؤهلًا لمزيج المتغيرات: تجميع لمتغيراته الحالية"
+" دون إنشاء مخزون جديد أو متغيرات جديدة. عند التعطيل، يتصرف المنتج تمامًا مثل"
+" منتج أودو القياسي."
+
+#. module: flousflow_product_mix_pack
+#. odoo-python
+#: code:addons/flousflow_product_mix_pack/models/product_mix_batch.py:0
+msgid "You can only delete a mix in draft state."
+msgstr "يمكنك حذف المزيج في حالة المسودة فقط."
+
+#. module: flousflow_product_mix_pack
+#. odoo-python
+#: code:addons/flousflow_product_mix_pack/models/stock_picking.py:0
+msgid "You cannot add or edit a variant mix on a cancelled transfer."
+msgstr "لا يمكنك إضافة أو تحرير مزيج متغيرات في تحويل ملغى."
+
+#. module: flousflow_product_mix_pack
+#. odoo-python
+#: code:addons/flousflow_product_mix_pack/models/stock_picking.py:0
+msgid "You cannot add or edit a variant mix on a done transfer."
+msgstr "لا يمكنك إضافة أو تحرير مزيج متغيرات في تحويل منتهي."
+
+#. module: flousflow_product_mix_pack
+#. odoo-python
+#: code:addons/flousflow_product_mix_pack/models/account_move.py:0
+msgid "You cannot add or edit a variant mix on a posted journal entry."
+msgstr "لا يمكنك إضافة أو تحرير مزيج متغيرات في قيد يومية مرحّل."
+
+#. module: flousflow_product_mix_pack
+#. odoo-python
+#: code:addons/flousflow_product_mix_pack/models/sale_order.py:0
+msgid ""
+"You cannot add or edit a variant mix on a sales order in state '%(state)s'."
+msgstr "لا يمكنك إضافة أو تحرير مزيج متغيرات في أمر بيع بحالة '%(state)s'."
+
+#. module: flousflow_product_mix_pack
+#. odoo-python
+#: code:addons/flousflow_product_mix_pack/models/account_move.py:0
+msgid "You cannot link a variant mix from another company to this invoice."
+msgstr "لا يمكنك ربط مزيج متغيرات من شركة أخرى بهذه الفاتورة."
+
+#. module: flousflow_product_mix_pack
+#. odoo-python
+#: code:addons/flousflow_product_mix_pack/models/sale_order.py:0
+msgid ""
+"You cannot link a variant mix from another company to this sales order."
+msgstr "لا يمكنك ربط مزيج متغيرات من شركة أخرى بأمر البيع هذا."
+
+#. module: flousflow_product_mix_pack
+#. odoo-python
+#: code:addons/flousflow_product_mix_pack/models/stock_picking.py:0
+msgid "You cannot link a variant mix from another company to this transfer."
+msgstr "لا يمكنك ربط مزيج متغيرات من شركة أخرى بهذا التحويل."
+
+#. module: flousflow_product_mix_pack
+#. odoo-python
+#: code:addons/flousflow_product_mix_pack/models/product_mix_batch.py:0
+msgid "id"
+msgstr "المعرف"
