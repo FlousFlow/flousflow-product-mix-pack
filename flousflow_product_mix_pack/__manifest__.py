@@ -1,6 +1,6 @@
 {
     'name': 'Flous Flow Product Mix & Pack',
-    'version': '19.0.1.6.1',
+    'version': '19.0.1.6.2',
     'category': 'Sales/Sales',
     'summary': 'Variant mix & pack: grouping metadata, quantity rules, validation, Sale Order, Stock, Invoice, Returns and attribute-picker UI.',
     'description': """

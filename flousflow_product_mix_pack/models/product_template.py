@@ -192,6 +192,13 @@ class ProductTemplate(models.Model):
         the enriched variant payload (same shape as the items returned by
         :meth:`get_mix_variants_data`) or ``False`` when the selection is
         incomplete or no variant matches that exact combination.
+
+        When no existing variant matches, the variant is **created on demand**
+        for templates with dynamic attributes, reusing the native Odoo
+        ``_create_product_variant`` entry point (which enforces the standard
+        rules: dynamic-only creation, possible combination, archived-variant
+        reactivation, no duplicates). Non-dynamic templates keep the previous
+        behaviour and simply return ``False``.
         """
         self.ensure_one()
         selected_ids = set(attribute_value_ids or [])
@@ -212,4 +219,30 @@ class ProductTemplate(models.Model):
             )
             if variant_value_ids == relevant_ids:
                 return self._mix_variant_payload(variant, location)
-        return False
+        # On-demand creation for dynamic attributes, following the exact same
+        # rules as the native Odoo configurator (``_create_product_variant``):
+        #   * only templates with at least one ``dynamic`` attribute can
+        #     create a variant here (otherwise we keep the previous behaviour
+        #     and return False);
+        #   * the combination must be possible (exclusions are respected);
+        #   * an existing (even archived) matching variant is reused, never
+        #     duplicated.
+        if not self.has_dynamic_attributes():
+            return False
+        combination = self.env['product.template.attribute.value'].search([
+            ('product_tmpl_id', '=', self.id),
+            ('product_attribute_value_id', 'in', list(relevant_ids)),
+        ])
+        # Fill unconfigured no_variant attribute lines with their first active
+        # value — the possibility check needs them even though they do not
+        # differentiate variants (same behaviour as the native controller).
+        unconfigured_ptals = (
+            self.valid_product_template_attribute_line_ids - combination.attribute_line_id
+        ).filtered(lambda ptal: ptal.attribute_id.display_type != 'multi')
+        combination += unconfigured_ptals.mapped(
+            lambda ptal: ptal.product_template_value_ids._only_active()[:1]
+        )
+        variant = self._create_product_variant(combination)
+        if not variant:
+            return False
+        return self._mix_variant_payload(variant, location)
