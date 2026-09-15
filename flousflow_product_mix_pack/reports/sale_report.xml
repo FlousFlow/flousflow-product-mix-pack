@@ -14,8 +14,26 @@
             <attribute name="t-else"/>
             <attribute name="t-elif">not line.mix_batch_id</attribute>
         </xpath>
+        <xpath expr="//td[@name='td_section_name']" position="attributes">
+            <attribute name="t-att-colspan">1 if line.mix_batch_id else section_name_colspan</attribute>
+        </xpath>
+        <xpath expr="//td[@name='td_section_name']" position="after">
+            <td t-if="line.mix_batch_id" name="td_section_quantity" class="o_td_quantity text-end text-nowrap">
+                <span t-out="line.get_mix_total_quantity()" t-options="{'widget': 'float', 'decimal_precision': 'Product Unit'}"/>
+            </td>
+            <td t-if="line.mix_batch_id" name="td_section_priceunit" class="text-end text-nowrap">
+                <span t-out="line.get_mix_unit_price()" t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/>
+            </td>
+            <td t-if="line.mix_batch_id and display_discount" name="td_section_discount" class="text-end"/>
+            <td t-if="line.mix_batch_id and display_taxes" name="td_section_taxes" class="text-end"/>
+        </xpath>
         <xpath expr="//td[@name='td_section_name']//span" position="after">
-            <span t-if="line.get_mix_description()" t-esc="line.get_mix_description()" class="text-muted"/>
+            <span t-if="line.get_mix_description_lines()" class="text-muted mix-description">
+                <t t-foreach="line.get_mix_description_lines()" t-as="mix_description_line">
+                    <br/>
+                    <span t-esc="mix_description_line"/>
+                </t>
+            </span>
         </xpath>
     </template>
 </odoo>

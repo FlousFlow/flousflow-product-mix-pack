@@ -41,8 +41,44 @@ class SaleOrderLine(models.Model):
         self.ensure_one()
         if self.display_type != 'line_section' or not self.mix_batch_id:
             return ''
-        parts = []
+        parts = self.get_mix_description_lines()
+        return ' — ' + ', '.join(parts) if parts else ''
+
+    def get_mix_description_lines(self):
+        """Return one readable description line for each selected variant."""
+        self.ensure_one()
+        if self.display_type != 'line_section' or not self.mix_batch_id:
+            return []
+        result = []
         for line in self.mix_batch_id.line_ids:
             quantity = int(line.quantity) if line.quantity == int(line.quantity) else line.quantity
-            parts.append('%s× %s' % (quantity, line.product_id.display_name))
-        return ' — ' + ', '.join(parts) if parts else ''
+            result.append('%s× %s' % (quantity, line.product_id.display_name))
+        return result
+
+    def _get_mix_variant_sale_lines(self):
+        """Return the hidden product lines represented by this mix section."""
+        self.ensure_one()
+        if self.display_type != 'line_section' or not self.mix_batch_id:
+            return self.env['sale.order.line']
+        return self.order_id.order_line.filtered(
+            lambda line: line.mix_batch_id == self.mix_batch_id
+            and not line.display_type
+            and line.product_id
+        )
+
+    def get_mix_total_quantity(self):
+        """Total quantity displayed for the aggregated mix row."""
+        return sum(self._get_mix_variant_sale_lines().mapped('product_uom_qty'))
+
+    def get_mix_unit_price(self):
+        """Weighted average sale price per piece for the aggregated mix row.
+
+        Variant lines remain the source of truth.  A weighted average keeps
+        the displayed quantity × unit price consistent with the section total
+        even when variants have different prices.
+        """
+        lines = self._get_mix_variant_sale_lines()
+        quantity = sum(lines.mapped('product_uom_qty'))
+        if not quantity:
+            return 0.0
+        return sum(line.price_unit * line.product_uom_qty for line in lines) / quantity
