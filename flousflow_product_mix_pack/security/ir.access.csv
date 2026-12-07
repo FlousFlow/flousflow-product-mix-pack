@@ -1,0 +1,3 @@
+id,name,model_id/id,group_id/id,operation,domain
+access_product_mix_batch_user,product.mix.batch.user,flousflow_product_mix_pack.model_product_mix_batch,base.group_user,crud,
+access_product_mix_batch_line_user,product.mix.batch.line.user,flousflow_product_mix_pack.model_product_mix_batch_line,base.group_user,crud,

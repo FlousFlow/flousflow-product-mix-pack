@@ -1,4 +1,4 @@
-# Flous Flow Product Mix & Pack (Odoo 19)
+# Flous Flow Product Mix & Pack (Odoo 20)
 
 A **variant mix** groups several real `product.product` variants of the same
 `product.template` under a metadata-only "batch", with quantity rules that must

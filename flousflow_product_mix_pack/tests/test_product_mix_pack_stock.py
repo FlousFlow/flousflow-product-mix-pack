@@ -188,7 +188,7 @@ class TestProductMixPackStock(TransactionCase):
             'picking_id': picking.id,
             'product_id': variant.id,
             'product_uom_qty': 1,
-            'product_uom': product.uom_id.id,
+            'uom_id': product.uom_id.id,
             'location_id': picking.location_id.id,
             'location_dest_id': picking.location_dest_id.id,
             'company_id': self.env.company.id,

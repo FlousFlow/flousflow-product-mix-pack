@@ -255,42 +255,42 @@ class ProductMixBatch(models.Model):
             line._validate_mix_line()
 
         total = sum(lines.mapped('quantity'))
-        rounding = self.product_tmpl_id.uom_id.rounding or 0.01
+        precision = self.env['decimal.precision'].precision_get('Product Unit')
         rule = self.quantity_rule
 
         if rule == 'exact':
-            if float_compare(total, self.exact_qty, precision_rounding=rounding) != 0:
+            if float_compare(total, self.exact_qty, precision_digits=precision) != 0:
                 raise ValidationError(_(
                     "The selected mix must contain exactly %(qty)s units.",
                     qty=self._format_qty(self.exact_qty),
                 ))
         elif rule == 'min':
-            if float_compare(total, self.min_qty, precision_rounding=rounding) < 0:
+            if float_compare(total, self.min_qty, precision_digits=precision) < 0:
                 raise ValidationError(_(
                     "The selected mix must contain at least %(qty)s units.",
                     qty=self._format_qty(self.min_qty),
                 ))
         elif rule == 'max':
-            if float_compare(total, self.max_qty, precision_rounding=rounding) > 0:
+            if float_compare(total, self.max_qty, precision_digits=precision) > 0:
                 raise ValidationError(_(
                     "The selected mix must contain at most %(qty)s units.",
                     qty=self._format_qty(self.max_qty),
                 ))
         elif rule == 'min_max':
-            if float_compare(total, self.min_qty, precision_rounding=rounding) < 0:
+            if float_compare(total, self.min_qty, precision_digits=precision) < 0:
                 raise ValidationError(_(
                     "The selected mix must contain at least %(qty)s units.",
                     qty=self._format_qty(self.min_qty),
                 ))
-            if float_compare(total, self.max_qty, precision_rounding=rounding) > 0:
+            if float_compare(total, self.max_qty, precision_digits=precision) > 0:
                 raise ValidationError(_(
                     "The selected mix must contain at most %(qty)s units.",
                     qty=self._format_qty(self.max_qty),
                 ))
         elif rule == 'multiple':
-            if float_compare(self.multiple_qty, 0.0, precision_rounding=rounding) <= 0:
+            if float_compare(self.multiple_qty, 0.0, precision_digits=precision) <= 0:
                 raise ValidationError(_("The multiple quantity must be greater than zero."))
-            if not float_is_zero(math.fmod(total, self.multiple_qty), precision_rounding=rounding):
+            if not float_is_zero(math.fmod(total, self.multiple_qty), precision_digits=precision):
                 raise ValidationError(_(
                     "The selected mix quantity must be a multiple of %(qty)s units.",
                     qty=self._format_qty(self.multiple_qty),
@@ -330,7 +330,7 @@ class ProductMixBatch(models.Model):
             'type': 'ir.actions.act_window',
             'name': _('Sales Orders'),
             'res_model': 'sale.order',
-            'view_mode': 'tree,form',
+            'view_mode': 'list,form',
             'domain': [('id', 'in', self.sale_order_ids.ids)],
         }
 
@@ -340,7 +340,7 @@ class ProductMixBatch(models.Model):
             'type': 'ir.actions.act_window',
             'name': _('Transfers'),
             'res_model': 'stock.picking',
-            'view_mode': 'tree,form',
+            'view_mode': 'list,form',
             'domain': [('id', 'in', self.picking_ids.ids)],
         }
 
@@ -350,7 +350,7 @@ class ProductMixBatch(models.Model):
             'type': 'ir.actions.act_window',
             'name': _('Invoices'),
             'res_model': 'account.move',
-            'view_mode': 'tree,form',
+            'view_mode': 'list,form',
             'domain': [('id', 'in', self.invoice_ids.ids)],
         }
 
@@ -360,7 +360,7 @@ class ProductMixBatch(models.Model):
             'type': 'ir.actions.act_window',
             'name': _('Returns'),
             'res_model': 'stock.picking',
-            'view_mode': 'tree,form',
+            'view_mode': 'list,form',
             'domain': [('id', 'in', self.return_picking_ids.ids)],
         }
 

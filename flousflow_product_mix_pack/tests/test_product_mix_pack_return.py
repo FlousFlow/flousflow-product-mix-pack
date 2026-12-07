@@ -38,14 +38,14 @@ class TestProductMixPackReturn(TransactionCase):
 
     def _make_return(self, picking, quantities):
         """quantities: dict {product_id: quantity} (missing = 0)."""
-        wizard = self.env['stock.return.picking'].with_context(
-            active_model='stock.picking',
-            active_id=picking.id,
-            active_ids=[picking.id],
-        ).create({})
-        for line in wizard.product_return_moves:
-            line.quantity = quantities.get(line.product_id.id, 0)
-        return wizard._create_return()
+        return_picking = picking._create_return()
+        for move in return_picking.move_ids:
+            quantity = quantities.get(move.product_id.id, 0)
+            if quantity:
+                move.product_uom_qty = quantity
+            else:
+                move.unlink()
+        return return_picking
 
     def _deliver_mix(self, template, variants, quantities):
         order = self._create_sale_order()
@@ -122,22 +122,13 @@ class TestProductMixPackReturn(TransactionCase):
         self.assertIn(return_picking.id, batch.return_picking_ids.ids)
         self.assertEqual(batch.return_picking_count, 1)
 
-    def test_05_return_wizard_unchanged(self):
-        # The wizard model must expose no extra mix fields.
-        line_fields = self.env['stock.return.picking.line']._fields
-        self.assertFalse(any(name.startswith('mix_') for name in line_fields))
-
+    def test_05_standard_return_creation_unchanged(self):
         attribute = self._create_attribute('Size', ['S', 'M'])
         template = self._create_template([(attribute, attribute.value_ids)])
         variants = template.product_variant_ids
         quantities = {variants[0].id: 2, variants[1].id: 2}
         _, picking = self._deliver_mix(template, variants, quantities)
 
-        wizard = self.env['stock.return.picking'].with_context(
-            active_model='stock.picking',
-            active_id=picking.id,
-            active_ids=[picking.id],
-        ).create({})
-        self.assertTrue(wizard.product_return_moves)
-        # The wizard still lists one line per delivered move (standard behaviour).
-        self.assertEqual(len(wizard.product_return_moves), 2)
+        return_picking = self._make_return(picking, quantities)
+        self.assertTrue(return_picking.move_ids)
+        self.assertEqual(len(return_picking.move_ids), 2)

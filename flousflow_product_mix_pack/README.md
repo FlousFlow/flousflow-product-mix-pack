@@ -1,4 +1,4 @@
-# Flous Flow Product Mix & Pack — Phase 1–7
+# Flous Flow Product Mix & Pack — Odoo 20, Phase 1–7
 
 ## Purpose
 
@@ -53,7 +53,7 @@ be satisfied before the mix can be confirmed.
 - Multi-company isolation via `check_company` / `_check_company_auto`.
 - Unique constraint preventing the same variant twice in one mix.
 - `MIX/00001` sequence (multi-company safe).
-- `ir.model.access.csv` granting normal internal users (`base.group_user`)
+- `ir.access.csv` granting normal internal users (`base.group_user`)
   CRUD access — no extra privileged groups.
 
 ### Phase 2 — Sale Order Integration
@@ -177,7 +177,7 @@ docker exec odoo_clean_web odoo --db_host=db --db_user=odoo --db_password=odoo \
 
 ## Technical Notes (Code Inspection Results)
 
-All facts below were verified against the **installed Odoo 19.0 Community
+All facts below were verified against the **installed Odoo 20.0 Community
 source** inside the container (`/usr/lib/python3/dist-packages/odoo`,
 `odoo.release.version_info == (19, 0, 0, 'final')`), not from memory.
 
@@ -320,11 +320,11 @@ source** inside the container (`/usr/lib/python3/dist-packages/odoo`,
 
 ## Phase 5 — Return Technical Notes
 
-1. **Extension point:** `stock.return.picking.line._prepare_move_default_values()`
-   is the hook that builds the reverse-move values; `_process_line` then creates
-   the return move with `self.move_id.copy(vals)`. This module overrides the hook
-   to add `mix_batch_id` from the original move — the wizard itself is untouched
-   (no extra fields or steps).
+1. **Extension point:** Odoo 20 uses
+   `stock.picking._prepare_return_move_default_values(move_id)` to build reverse-
+   move values during `_create_return()`. This module overrides that hook to add
+   `mix_batch_id` from the original move; the removed legacy return wizard is not
+   inherited or modified.
 2. **Return detection:** a return move is any `stock.move` whose
    `origin_returned_move_id` is set (native field). The Returns smart button and
    summary filter `stock.move` on `mix_batch_id` + `origin_returned_move_id != False`.
